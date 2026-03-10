@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elysian Skies Inc. - Aviation & Atmospheric Research</title>
+  <link rel="icon" href="favicon.ico">
+  <script src="https://cdn.tailwindcss.com?v=3.4.0"></script>
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=pt-serif:400,800" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: hsl(141, 73%, 49%);
+      --color-primary-light: hsl(141, 62%, 69%);
+      --color-primary-dark: hsl(141, 73%, 34%);
+      --color-secondary: hsl(172, 53%, 49%);
+      --color-accent: hsl(322, 73%, 54%);
+      --color-hero-background: #1a1a2e;
+      --border-radius: 24px;
+    }
+
+    body {
+      font-family: 'PT Serif', serif;
+      font-weight: 400;
+      color: #e0e0e0; /* Default text color for dark backgrounds */
+      background-color: #121212; /* Darker base background */
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 800;
+    }
+
+    /* Custom Tailwind Configuration */
+    .gradient-text-primary {
+      background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #ffffff;
+      padding: 1rem 2rem;
+      border-radius: var(--border-radius);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 30px var(--color-primary-light), 0 0 60px var(--color-secondary);
+      transform: translateY(-2px);
+    }
+
+    .shadow-grow-primary:hover {
+      box-shadow: 0 0 15px var(--color-primary-light), 0 0 30px var(--color-primary), 0 0 45px var(--color-primary-dark);
+    }
+    .shadow-grow-accent:hover {
+      box-shadow: 0 0 15px var(--color-accent), 0 0 30px var(--color-accent), 0 0 45px var(--color-accent);
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.08); /* Semi-transparent white */
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .radial-gradient-background-subtle {
+      background: radial-gradient(circle at center, rgba(var(--color-primary-light-rgb), 0.1), transparent 70%);
+    }
+
+    /* For subtle background gradients on sections, adjust as needed */
+    .section-gradient-bg-1 {
+      background: linear-gradient(180deg, rgba(var(--color-hero-background-rgb), 0), var(--color-hero-background) 80%);
+    }
+
+    .section-gradient-bg-2 {
+      background: linear-gradient(180deg, var(--color-hero-background), rgba(var(--color-hero-background-rgb), 0) 80%);
+    }
+
+
+    /* Icon containers squared */
+    .icon-container-square {
+      border-radius: 0;
+      background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+      padding: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sticky-header {
+      backdrop-filter: blur(15px);
+      background-color: rgba(26, 26, 46, 0.7); /* Matching hero background with transparency */
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+    
+    /* Ensure content contrast (WCAG AA) */
+    .text-gray-200 { color: #e0e0e0; } /* Light grey for contrast on dark backgrounds */
+    .text-white { color: #ffffff; }
+
+    /* For images within cards/sections, subtle scale on hover */
+    .hover-scale-img:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shadow-grow-primary:hover, .shadow-grow-accent:hover, .btn-gradient:hover, .card-glass:hover, .hover-scale-img:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Custom Configuration for Tailwind CSS */
+    .initial-tailwind-config {
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-rotate: 0;
+      --tw-skew-x: 0;
+      --tw-skew-y: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-pan-x: ;
+      --tw-pan-y: ;
+      --tw-pinch-zoom: ;
+      --tw-scroll-snap-strictness: proximity;
+      --tw-ordinal: ;
+      --tw-slashed-zero: ;
+      --tw-numeric-figure: ;
+      --tw-numeric-spacing: ;
+      --tw-numeric-fraction: ;
+      --tw-ring-inset: ;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-color: rgb(59 130 246 / 0.5);
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-colored: 0 0 #0000;
+      --tw-blur: ;
+      --tw-brightness: ;
+      --tw-contrast: ;
+      --tw-grayscale: ;
+      --tw-hue-rotate: ;
+      --tw-invert: ;
+      --tw-saturate: ;
+      --tw-sepia: ;
+      --tw-drop-shadow: ;
+      --tw-backdrop-blur: ;
+      --tw-backdrop-brightness: ;
+      --tw-backdrop-contrast: ;
+      --tw-backdrop-grayscale: ;
+      --tw-backdrop-hue-rotate: ;
+      --tw-backdrop-invert: ;
+      --tw-backdrop-opacity: ;
+      --tw-backdrop-saturate: ;
+      --tw-backdrop-sepia: ;
+    }
+  </style>
+</head>
+<body class="initial-tailwind-config text-gray-200 antialiased">
+  
+  <header class="sticky-header fixed top-0 left-0 w-full z-50 py-4 lg:py-6">
+    <nav class="container mx-auto px-4 flex flex-col lg:flex-row items-center justify-between">
+      <div class="flex justify-between items-center w-full lg:w-auto mb-4 lg:mb-0">
+        <a href="#" class="text-white text-3xl font-extrabold" style="font-weight: 800;"><span class="gradient-text-primary">Elysian Skies Inc.</span></a>
+        <button class="lg:hidden text-white focus:outline-none" aria-label="Toggle navigation" onclick="document.getElementById('mobileMenu').classList.toggle('hidden');">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+      <div id="mobileMenu" class="hidden lg:flex flex-col lg:flex-row lg:items-center lg:space-x-8 mt-4 lg:mt-0 w-full lg:w-auto">
+        <ul class="flex flex-col lg:flex-row items-center space-y-4 lg:space-y-0 lg:space-x-8 w-full lg:w-auto">
+          <li class="w-full lg:w-auto"><a href="#services" class="block py-2 px-4 text-white hover:text-var(--color-primary-light) text-lg font-bold transition-colors">Services</a></li>
+          <li class="w-full lg:w-auto"><a href="#technology" class="block py-2 px-4 text-white hover:text-var(--color-primary-light) text-lg font-bold transition-colors">Technology</a></li>
+        </ul>
+        <ul class="flex flex-col lg:flex-row items-center space-y-4 lg:space-y-0 lg:space-x-8 mt-4 lg:mt-0 w-full lg:w-auto lg:ml-8">
+          <li class="w-full lg:w-auto"><a href="#impact" class="block py-2 px-4 text-white hover:text-var(--color-primary-light) text-lg font-bold transition-colors">Impact</a></li>
+          <li class="w-full lg:w-auto"><a href="#contact" class="block py-2 px-4 text-white hover:text-var(--color-primary-light) text-lg font-bold transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+<main>
+<style>
+  #terms-and-conditions-section {
+    padding-top: 7rem;
+  }
+</style>
+<section id="terms-and-conditions-section">
+    <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 2rem;">Terms and Conditions for Elysian Skies Inc.</h2>
+
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Welcome to Elysian Skies Inc.. These Terms and Conditions govern your access to and use of our website, services, and all associated content. By accessing or using our online platform, you agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree to all of these terms, do not use our services.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">1. Acceptance of Terms</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">By using our website and services, you affirm that you are of legal age to form a binding contract with Elysian Skies Inc., or have obtained parental or guardian consent to do so. You agree to comply with all applicable laws and regulations regarding your use of our services.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">2. Description of Services</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Elysian Skies Inc. provides advanced atmospheric data and analysis services, including but not limited to: weather forecasting, atmospheric data analysis, drone-based aerial surveys, climate modeling, and air quality monitoring. Our services are designed for businesses and governmental agencies.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">3. User Account</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Some services may require you to create an account. You are responsible for maintaining the confidentiality of your account information, including your password, and for all activities that occur under your account.</p>
+    <ul style="list-style: disc; margin-left: 2rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">You agree to provide accurate, current, and complete information during the registration process.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">You agree to promptly update your account information to keep it accurate and complete.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">You must notify Elysian Skies Inc. immediately of any unauthorized use of your account.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">4. Intellectual Property Rights</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">All content, data, software, algorithms, and methodologies provided through our services, including atmospheric data, forecasts, models, and analytical reports, are the exclusive property of Elysian Skies Inc. or its licensors and are protected by intellectual property laws.</p>
+    <ul style="list-style: disc; margin-left: 2rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material on our site without the prior written consent of Elysian Skies Inc..</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Your license to use the data and services is limited to internal business purposes and as explicitly granted in a separate agreement for paid services.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">5. Permitted Use</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">You may use our services for lawful purposes only and in accordance with these Terms and Conditions. You agree not to use our services:</p>
+    <ul style="list-style: disc; margin-left: 2rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">In any way that violates any applicable federal, state, local, or international law or regulation.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">To engage in any conduct that restricts or inhibits anyone's use or enjoyment of the services, or which, as determined by us, may harm Elysian Skies Inc. or users of the services or expose them to liability.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">To collect or harvest any personally identifiable information from the services without explicit permission.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">To circumvent, disable, or otherwise interfere with security-related features of the services.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">6. Disclaimer of Warranties</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Our services are provided "as is" and "as available" without any warranties of any kind, either express or implied. Elysian Skies Inc. does not warrant that our services will be uninterrupted, error-free, accurate, or complete. While we strive to provide the most accurate atmospheric data and analysis, weather and atmospheric phenomena are inherently complex and sometimes unpredictable.</p>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Elysian Skies Inc. disclaims all warranties, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">7. Limitation of Liability</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">In no event shall Elysian Skies Inc., its affiliates, or their respective directors, employees, or agents be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the services; (ii) any conduct or content of any third party on the services; (iii) any content obtained from the services; and (iv) unauthorized access, use, or alteration of your transmissions or content, whether based on warranty, contract, tort (including negligence), or any other legal theory, whether or not we have been informed of the possibility of such damage.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">8. Indemnification</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">You agree to defend, indemnify, and hold harmless Elysian Skies Inc., its affiliates, licensors, and service providers, and its and their respective officers, directors, employees, contractors, agents, licensors, suppliers, successors, and assigns from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms and Conditions or your use of the services, including, but not limited to, your submitted content, any use of our content, services, and products other than as expressly authorized in these Terms and Conditions.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">9. Governing Law and Jurisdiction</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">All matters relating to our website and these Terms and Conditions and any dispute or claim arising therefrom or related thereto (in each case, including non-contractual disputes or claims), shall be governed by and construed in accordance with the internal laws of the State of New York without giving effect to any choice or conflict of law provision or rule. Any legal suit, action, or proceeding arising out of, or related to, these Terms and Conditions or the services shall be instituted exclusively in the federal courts of the United States or the courts of the State of New York, in each case located in the City of New York and County of New York, although we retain the right to bring any suit, action, or proceeding against you for breach of these Terms and Conditions in your country of residence or any other relevant country.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">10. Changes to Terms and Conditions</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Elysian Skies Inc. reserves the right, at its sole discretion, to modify or replace these Terms and Conditions at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion. By continuing to access or use our services after those revisions become effective, you agree to be bound by the revised terms.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">11. Contact Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">For any questions about these Terms and Conditions, please contact us:</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">Elysian Skies Inc.</p>
+    <address style="font-size: 1rem; font-style: normal; margin-bottom: 0.5rem;">18 Woodbine Street, New York, New York, 11221, USA</address>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Phone: +12742514841</p>
+</section>
+</main>
+
+  <footer class="bg-[#212529] text-white py-10">
+    <div class="container mx-auto px-4 text-center">
+      <p class="mb-4">© 2024 Elysian Skies Inc.. Advanced Atmospheric Research. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center space-x-4">
+        <a href="./privacy.html" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+        <a href="./tos.html" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div id="consent_cookieConsent" class="fixed bottom-0 left-0 w-full bg-gray-800 text-white p-4 flex items-center justify-between shadow-lg z-50 transform translate-y-full transition-transform duration-500 ease-out">
+    <p class="text-sm">We use cookies to ensure you get the best experience on our website. By continuing to use this site, you accept our use of cookies. For more details, please see our <a href="./privacy.html" class="underline hover:text-blue-400">Privacy Policy</a>.</p>
+    <button id="consent_acceptCookies" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md ml-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">Accept</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cookieBanner = document.getElementById('consent_cookieConsent');
+      const acceptButton = document.getElementById('consent_acceptCookies');
+      const cookieName = 'consent_accepted_cookies';
+
+      // Function to set a cookie
+      function setCookie(name, value, days) {
+        let expires = "";
+        if (days) {
+          const date = new Date();
+          date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+          expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + (value || "")  + expires + "; path=/; SameSite=Lax";
+      }
+
+      // Function to get a cookie
+      function getCookie(name) {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for(let i=0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      }
+
+      // Check if the cookie has been accepted
+      if (!getCookie(cookieName)) {
+        setTimeout(() => {
+          cookieBanner.classList.remove('translate-y-full');
+        }, 1000); // Delay for better user experience
+      }
+
+      // Event listener for the accept button
+      acceptButton.addEventListener('click', () => {
+        setCookie(cookieName, 'true', 365); // Cookie lasts for 1 year
+        cookieBanner.classList.add('translate-y-full');
+        setTimeout(() => {
+          cookieBanner.style.display = 'none'; // Hide completely after animation
+        }, 500); // Match transition duration
+      });
+    });
+  </script>
+</body>
+</html>
